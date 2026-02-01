@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - Lapex Network</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background-color: #050505;
+        }
+
+        .profile-layout {
+            display: flex;
+            padding-top: 120px;
+            padding-bottom: 50px;
+            gap: 30px;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+        }
+
+        .user-card-mini {
+            background: #111;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .user-avatar-large {
+            width: 80px;
+            height: 80px;
+            background: #222;
+            margin: 0 auto 15px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .user-avatar-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .role-badge {
+            background: #333;
+            color: #ccc;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .sidebar-menu-title {
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding-left: 10px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            color: #888;
+            text-decoration: none;
+            transition: 0.3s;
+            border-radius: 8px;
+        }
+
+        .sidebar-menu li a:hover,
+        .sidebar-menu li a.active {
+            background: rgba(255, 170, 0, 0.1);
+            color: var(--primary);
+        }
+
+        .sidebar-menu li a i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .profile-content {
+            flex-grow: 1;
+        }
+
+        .profile-header-card {
+            background: #111;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .profile-info {
+            display: flex;
+            gap: 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px 40px;
+            margin-top: 20px;
+        }
+
+        .info-item {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .info-item i {
+            margin-right: 10px;
+            width: 16px;
+        }
+
+        .edit-profile-btn {
+            background: var(--secondary);
+            /* Using secondary (orange/red) from new scheme */
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Sections */
+        .content-section {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section-header h3 {
+            font-size: 1rem;
+            color: #ccc;
+            font-weight: 600;
+        }
+
+        .section-link {
+            color: #888;
+            font-size: 0.8rem;
+            text-decoration: none;
+        }
+
+        .empty-state {
+            background: var(--secondary);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            margin: 20px 30px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* Table */
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .custom-table th {
+            text-align: left;
+            padding: 15px 30px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .custom-table td {
+            padding: 15px 30px;
+            color: #aaa;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .custom-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .amount-negative {
+            color: #fff;
+        }
+
+        @media (max-width: 900px) {
+            .profile-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .profile-header-card {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Lapex Logo"
+                    style="height: 50px; vertical-align: middle; margin-right: 15px;">
+                LAPEX<span>NW</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-item">Anasayfa</a></li>
+                <li><a href="launcher.html" class="nav-item">Lapex Client</a></li>
+                <li><a href="rules.html" class="nav-item">Kurallar</a></li>
+                <li><a href="https://discord.gg/lapex" class="nav-item">Destek</a></li>
+            </ul>
+
+            <div class="nav-auth">
+                <div class="profile-dropdown-trigger" onclick="toggleDropdown()">
+                    <img src="https://minotar.net/helm/_4518_/30.png" alt="User">
+                    <span>_4518_</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <!-- Dropdown -->
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="dropdown-header">
+                        <img src="https://minotar.net/helm/_4518_/50.png" alt="User">
+                        <span>_4518_</span>
+                    </div>
+                    <div class="dropdown-grid">
+                        <a href="profile.html" class="d-item"><i class="far fa-user"></i> Profil</a>
+                        <a href="#" class="d-item"><i class="fas fa-coins"></i> 0.50 ₺</a>
+                        <a href="#" class="d-item"><i class="fas fa-dharmachakra"></i> Çarkıfelek</a>
+                        <a href="#" class="d-item"><i class="fas fa-gift"></i> Hediye</a>
+                    </div>
+                    <a href="#" class="dropdown-logout"><i class="fas fa-times"></i> Çıkış Yap</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container profile-layout">
+        <aside class="sidebar">
+            <div class="user-card-mini">
+                <div class="user-avatar-large">
+                    <img src="https://minotar.net/helm/_4518_/100.png" alt="_4518_">
+                </div>
+                <h3>_4518_</h3>
+                <div class="role-badge">Oyuncu</div>
+            </div>
+
+            <div class="sidebar-menu-title">HESABIM</div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active"><i class="far fa-user"></i> Profil</a></li>
+                <li><a href="#"><i class="fas fa-wallet"></i> Kredi Geçmişi</a></li>
+                <li><a href="#"><i class="fas fa-file-alt"></i> Başvurular</a></li>
+            </ul>
+
+            <div class="sidebar-menu-title">AYARLAR</div>
+            <ul class="sidebar-menu">
+                <li><a href="#"><i class="fas fa-cog"></i> Profil Düzenle</a></li>
+                <li><a href="#"><i class="fas fa-shield-alt"></i> Güvenlik</a></li>
+                <li><a href="#"><i class="fas fa-link"></i> Bağlı Hesaplar</a></li>
+            </ul>
+        </aside>
+
+        <main class="profile-content">
+            <div class="profile-header-card">
+                <div class="profile-info">
+                    <div class="user-avatar-large" style="width: 60px; height: 60px; margin:0;">
+                        <img src="https://minotar.net/helm/_4518_/100.png" alt="_4518_">
+                    </div>
+                    <div>
+                        <h2 style="font-size: 1.5rem; margin-bottom: 5px; color: #fff;">_4518_</h2>
+                        <span style="color: #666; font-size: 0.9rem;">4518midersin@gmail.com</span>
+
+                        <div class="info-grid">
+                            <div class="info-item"><i class="far fa-envelope"></i> 4518midersin@gmail.com</div>
+                            <div class="info-item"><i class="fas fa-wallet"></i> Bakiye: 0.50 ₺</div>
+                            <div class="info-item"><i class="far fa-calendar-alt"></i> Kayıt Tarihi: 14 Şub 2023 07:19
+                            </div>
+                            <div class="info-item"><i class="fas fa-tag"></i> Yetki: Oyuncu</div>
+                            <div class="info-item"><i class="fas fa-lock"></i> İki Adımlı Doğrulama: Devre-dışı</div>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="edit-profile-btn">Profil Düzenle</a>
+            </div>
+
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Destek Talepleri</h3>
+                    <a href="#" class="section-link">Hepsini Gör</a>
+                </div>
+                <div class="empty-state">
+                    Veri bulunamadı!
+                </div>
+            </div>
+
+            <div class="content-section">
+                <div class="section-header">
+                    <h3>Kredi Geçmişi</h3>
+                    <a href="#" class="section-link">Hepsini Gör</a>
+                </div>
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Miktar</th>
+                            <th>Tür</th>
+                            <th>Tarih</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#43486</td>
+                            <td class="amount-negative">-1.00 LC</td>
+                            <td><i class="fas fa-server"></i></td>
+                            <td>25 Mar 2025 20:33</td>
+                        </tr>
+                        <tr>
+                            <td>#43485</td>
+                            <td class="amount-negative">-1.00 LC</td>
+                            <td><i class="fas fa-server"></i></td>
+                            <td>25 Mar 2025 20:33</td>
+                        </tr>
+                        <tr>
+                            <td>#43484</td>
+                            <td class="amount-negative">-1.00 LC</td>
+                            <td><i class="fas fa-server"></i></td>
+                            <td>25 Mar 2025 20:33</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        function toggleDropdown() {
+            const drop = document.getElementById('profileDropdown');
+            drop.classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        window.onclick = function (event) {
+            if (!event.target.matches('.profile-dropdown-trigger') && !event.target.matches('.profile-dropdown-trigger *')) {
+                const drop = document.getElementById('profileDropdown');
+                if (drop && drop.classList.contains('active')) {
+                    drop.classList.remove('active');
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kredi Yükle - Lapex Network</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/topup.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Lapex Logo">
+                <span class="logo-text">Lapex Network</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-item" data-tr="Anasayfa" data-en="Home">Anasayfa</a></li>
+                <li><a href="launcher.html" class="nav-item" data-tr="Launcher" data-en="Launcher">Launcher</a></li>
+                <li><a href="rules.html" class="nav-item" data-tr="Kurallar" data-en="Rules">Kurallar</a></li>
+                <li><a href="topup.html" class="nav-item active" data-tr="Kredi Yükle" data-en="Top Up">Kredi Yükle</a>
+                </li>
+                <li><a href="https://discord.gg/lapex" class="nav-item" data-tr="Destek" data-en="Support">Destek</a>
+                </li>
+            </ul>
+            <div class="nav-controls">
+                <div class="toggle-btn" id="theme-toggle" title="Tema Değiştir">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="toggle-btn lang-toggle" id="lang-toggle">TR</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="topup-page">
+        <div class="container">
+            <div class="topup-header reveal">
+                <h1 data-tr="Kredi Yükle" data-en="Top Up Credits">Kredi Yükle</h1>
+                <p data-tr="Hesabına kredi yükle ve oyun içi avantajların keyfini çıkar!"
+                    data-en="Top up your account and enjoy in-game benefits!">Hesabına kredi yükle ve oyun içi
+                    avantajların keyfini çıkar!</p>
+            </div>
+
+            <div class="topup-content">
+                <div class="topup-card reveal">
+                    <div class="card-header">
+                        <i class="fas fa-wallet"></i>
+                        <h2 data-tr="Ödeme Bilgileri" data-en="Payment Information">Ödeme Bilgileri</h2>
+                    </div>
+
+                    <form id="topup-form" class="topup-form">
+                        <div class="form-group">
+                            <label data-tr="Kullanıcı Adı" data-en="Username">Kullanıcı Adı</label>
+                            <input type="text" id="username" placeholder="Minecraft kullanıcı adınız" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-tr="E-posta" data-en="Email">E-posta</label>
+                            <input type="email" id="email" placeholder="ornek@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-tr="Yüklemek İstediğiniz Miktar (TL)" data-en="Amount to Top Up (TL)">Yüklemek
+                                İstediğiniz Miktar (TL)</label>
+                            <input type="number" id="amount" min="10" placeholder="En az 10 TL" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-tr="Ödeme Yöntemi" data-en="Payment Method">Ödeme Yöntemi</label>
+                            <div class="payment-methods">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="paytr" checked>
+                                    <div class="option-content">
+                                        <i class="fas fa-credit-card"></i>
+                                        <span>PayTR</span>
+                                        <small data-tr="Kredi/Banka Kartı" data-en="Credit/Debit Card">Kredi/Banka
+                                            Kartı</small>
+                                    </div>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="paytr-eft">
+                                    <div class="option-content">
+                                        <i class="fas fa-university"></i>
+                                        <span>PayTR (EFT)</span>
+                                        <small data-tr="Havale/EFT" data-en="Bank Transfer">Havale/EFT</small>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-large">
+                            <i class="fas fa-lock"></i>
+                            <span data-tr="Güvenli Ödemeye Geç" data-en="Proceed to Secure Payment">Güvenli Ödemeye
+                                Geç</span>
+                        </button>
+
+                        <p class="security-note">
+                            <i class="fas fa-shield-alt"></i>
+                            <span data-tr="Tüm ödemeler 256-bit SSL ile şifrelenir ve PayTR güvencesi altındadır."
+                                data-en="All payments are encrypted with 256-bit SSL and secured by PayTR.">Tüm ödemeler
+                                256-bit SSL ile şifrelenir ve PayTR güvencesi altındadır.</span>
+                        </p>
+                    </form>
+                </div>
+
+                <div class="info-sidebar reveal">
+                    <div class="info-card">
+                        <i class="fas fa-star"></i>
+                        <h3 data-tr="Kredi Avantajları" data-en="Credit Benefits">Kredi Avantajları</h3>
+                        <ul>
+                            <li data-tr="Özel kozmetikler ve efektler" data-en="Special cosmetics and effects">Özel
+                                kozmetikler ve efektler</li>
+                            <li data-tr="VIP rank satın alma" data-en="Purchase VIP ranks">VIP rank satın alma</li>
+                            <li data-tr="Özel arena kiralama" data-en="Rent private arenas">Özel arena kiralama</li>
+                            <li data-tr="İsim rengi değiştirme" data-en="Change name color">İsim rengi değiştirme</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <i class="fas fa-question-circle"></i>
+                        <h3 data-tr="Sık Sorulanlar" data-en="FAQ">Sık Sorulanlar</h3>
+                        <div class="faq-item">
+                            <strong data-tr="Ne kadar sürede hesabıma yüklenir?"
+                                data-en="How long until it's added to my account?">Ne kadar sürede hesabıma
+                                yüklenir?</strong>
+                            <p data-tr="Ödeme onaylandıktan sonra anında hesabınıza yüklenir."
+                                data-en="Credits are added instantly after payment confirmation.">Ödeme onaylandıktan
+                                sonra anında hesabınıza yüklenir.</p>
+                        </div>
+                        <div class="faq-item">
+                            <strong data-tr="Güvenli mi?" data-en="Is it secure?">Güvenli mi?</strong>
+                            <p data-tr="Evet, PayTR Türkiye'nin en güvenilir ödeme kuruluşlarından biridir."
+                                data-en="Yes, PayTR is one of Turkey's most trusted payment providers.">Evet, PayTR
+                                Türkiye'nin en güvenilir ödeme kuruluşlarından biridir.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/lang.js"></script>
+    <script>
+        document.getElementById('topup-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const amount = document.getElementById('amount').value;
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+
+            if (amount < 10) {
+                alert('Minimum yükleme tutarı 10 TL\'dir.');
+                return;
+            }
+
+            // Redirect to PayTR
+            window.location.href = 'https://www.paytr.com/odeme/guvenli/86bcccb64fd368a2e713e47d2d93560ae42e0377c6ee76f74371069e48a0d529-764640303';
+        });
+
+        // Reveal animations
+        window.addEventListener('scroll', reveal);
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var revealTop = reveals[i].getBoundingClientRect().top;
+                var revealPoint = 150;
+                if (revealTop < windowHeight - revealPoint) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        reveal();
+    </script>
+</body>
+
+</html>

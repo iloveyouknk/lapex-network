@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lapex Network - Kredi Yükle</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Video Background Container -->
+    <div class="video-background">
+        <video id="bgVideo1" class="bg-video active" muted playsinline preload="auto" autoplay>
+            <source src="1.mp4" type="video/mp4">
+        </video>
+        <video id="bgVideo2" class="bg-video" muted playsinline preload="auto">
+            <source src="2.mp4" type="video/mp4">
+        </video>
+        <video id="bgVideo3" class="bg-video" muted playsinline preload="auto">
+            <source src="3.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"
+                    style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <img src="assets/logo.png" alt="Lapex Logo">
+                    <span>Lapex Network</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Anasayfa</a></li>
+                <li><a href="credit.html" style="color: #fff; font-weight: bold;">Kredi Yükle</a></li>
+                <li><a href="rules.html">Kurallar</a></li>
+                <li><a href="support.html">Destek</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="form-container">
+            <h2 style="margin-bottom: 2rem; text-align: center; color: var(--primary);">Kredi Yükle</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: var(--text-dim);">Hesabınıza güvenli bir şekilde
+                bakiye yükleyin.</p>
+
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label for="amount">Miktar (TL): <span style="color: red;">*</span></label>
+                    <input type="number" id="amount" class="form-control"
+                        placeholder="Yüklenecek tutarı girin (min 10 TL)" min="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Ödeme Yöntemi: <span style="color: red;">*</span></label>
+                    <div style="display: flex; gap: 15px; margin-top: 10px;">
+                        <label
+                            style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; flex: 1; display: flex; align-items: center; gap: 10px;">
+                            <input type="radio" name="payment_method" value="paytr" required checked>
+                            <i class="fas fa-credit-card" style="color: var(--primary);"></i>
+                            <span>PayTR (Kredi Kartı)</span>
+                        </label>
+                        <label
+                            style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; flex: 1; display: flex; align-items: center; gap: 10px;">
+                            <input type="radio" name="payment_method" value="eft">
+                            <i class="fas fa-university" style="color: var(--primary);"></i>
+                            <span>PayTR (Havale/EFT)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div
+                    style="background: rgba(251, 191, 36, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 0.9rem;">
+                    <i class="fas fa-info-circle" style="color: var(--primary);"></i>
+                    Bu işlem sizi 3D Secure güvenli ödeme sayfasına yönlendirecektir.
+                </div>
+
+                <button type="submit" class="btn-orange">
+                    <i class="fas fa-lock"></i> Güvenli Ödeme Yap
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('paymentForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const amount = document.getElementById('amount').value;
+
+            if (amount < 10) {
+                alert('Minimum yükleme tutarı 10 TL\'dir.');
+                return;
+            }
+
+            // Redirect to PayTR link as requested
+            window.location.href = "https://www.paytr.com/odeme/guvenli/1506b9dcdea50f9db71bd6a1dff01c7f166a1fff7f38f277f858c9fc3bb55ea6-764813526";
+        });
+    </script>
+</body>
+
+</html>
